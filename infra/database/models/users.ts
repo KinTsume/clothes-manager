@@ -1,8 +1,8 @@
-import { pgTable, uuid, varchar } from "drizzle-orm/pg-core";
+import { snakeCase, uuid, varchar } from "drizzle-orm/pg-core";
 import DatabaseTimestamps from "@/infra/timestamps";
 import { sql } from "drizzle-orm";
 
-export const users = pgTable("users", {
+export const users = snakeCase.table("users", {
   id: uuid()
     .primaryKey()
     .default(sql`gen_random_uuid()`),
